@@ -3,9 +3,6 @@ return {
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 	},
-	view = {
-		side = "right",
-	},
 	config = function()
 		vim.g.loaded_netrw = 1
 		vim.g.loaded_netrwPlugin = 1
@@ -29,6 +26,26 @@ return {
 				dotfiles = false,
 				git_ignored = false,
 				custom = { "^\\.git$" },
+			},
+			renderer = {
+				-- Colour the file name by git status, like the VSCode explorer.
+				highlight_git = "name",
+				icons = {
+					-- Put the status letter at the right edge of the row.
+					git_placement = "right_align",
+					glyphs = {
+						git = {
+							unstaged = "M", -- modified
+							staged = "A", -- added to the index
+							unmerged = "C", -- conflict
+							renamed = "R",
+							untracked = "U",
+							deleted = "D",
+							-- Ignored files are only dimmed, no letter.
+							ignored = "",
+						},
+					},
+				},
 			},
 			git = {
 				enable = true,
@@ -62,7 +79,5 @@ return {
 				)
 			end,
 		})
-
-		vim.keymap.set("n", "<c-e>", "<cmd>NvimTreeToggle<cr>")
 	end,
 }

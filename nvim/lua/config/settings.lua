@@ -24,6 +24,21 @@ vim.o.wrap = false
 -- so you don't lose context at the edges of the screen.
 vim.o.scrolloff = 8
 
+-- By default Neovim resizes all windows to equal sizes whenever one is
+-- opened or closed. Disable that so existing windows keep their size,
+-- e.g. the dadbod-ui drawer stays at its configured width instead of
+-- stretching to half the screen when a query buffer opens.
+vim.o.equalalways = false
+
+-- Default border style for floating windows (LSP hover, diagnostics,
+-- completion docs...). Plugins that define their own border keep it.
+vim.o.winborder = "rounded"
+
+-- Hide the "~" markers Neovim draws on lines past the end of a buffer.
+-- Use :append so the other fillchars defaults (folds, separators...)
+-- are kept; assigning the option directly would reset them.
+vim.opt.fillchars:append({ eob = " " })
+
 -- Case-insensitive search by default, but case-sensitive if you type any
 -- uppercase letter in the search pattern yourself.
 vim.o.ignorecase = true

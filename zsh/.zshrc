@@ -135,3 +135,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Go bin
 export PATH="$PATH:$HOME/go/bin"
+
+# Load .zsh_local
+[ -f ~/.zsh_local ] && source ~/.zsh_local
