@@ -44,6 +44,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			})
 		end
 
+		-- Inlay hints, only if the server supports them
+		if client:supports_method("textDocument/inlayHint") then
+			vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+			map("n", "<leader>ih", function()
+				vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
+			end, "[LSP] Toggle inlay hints")
+		end
+
 		-- Navigation
 		map("n", "gd", vim.lsp.buf.definition, "[LSP] Go to definition")
 		map("n", "gD", vim.lsp.buf.declaration, "[LSP] Go to declaration")

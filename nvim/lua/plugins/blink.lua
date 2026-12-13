@@ -33,8 +33,25 @@ return {
 			nerd_font_variant = "mono",
 		},
 
-		-- (Default) Only show the documentation popup when manually triggered
-		completion = { documentation = { auto_show = false } },
+		completion = {
+			menu = {
+				-- Rounded border, consistent with the other popups
+				border = "rounded",
+				scrollbar = true,
+			},
+			documentation = {
+				-- Show the docs popup next to the menu after a short delay
+				auto_show = false,
+				treesitter_highlighting = true,
+				window = {
+					border = "rounded",
+					min_width = 10,
+					max_width = 80,
+					max_height = 30,
+					scrollbar = true,
+				},
+			},
+		},
 
 		-- Default list of enabled providers defined so that you can extend it
 		-- elsewhere in your config, without redefining it, due to `opts_extend`

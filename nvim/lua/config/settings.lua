@@ -4,6 +4,7 @@ vim.g.maplocalleader = " "
 
 -- Line numbers
 vim.o.number = true
+vim.o.relativenumber = true
 
 -- Auto-indent behavior on Enter / opening braces.
 -- Tab width / spaces-vs-tabs is handled automatically per-file by

@@ -6,6 +6,9 @@
 
 DOTFILES="$HOME/dotfiles"
 
+# Make sure ~/.config exists (it may not on a fresh system)
+mkdir -p "$HOME/.config"
+
 create_symlink() {
   local src=$1
   local dest=$2
@@ -28,5 +31,8 @@ create_symlink "$DOTFILES/tmux/.tmux.conf" "$HOME/.tmux.conf"
 
 # zsh
 create_symlink "$DOTFILES/zsh/.zshrc" "$HOME/.zshrc"
+
+# ghostty terminal
+create_symlink "$DOTFILES/ghostty" "$HOME/.config/ghostty"
 
 echo "done"

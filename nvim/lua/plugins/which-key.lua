@@ -18,6 +18,10 @@ return {
 			{ "<leader>c", group = "code" },
 			{ "<leader>r", group = "rename", icon = { icon = "✎ ", color = "cyan" } },
 		},
+		win = {
+			border = "rounded",
+			padding = { 1, 2 }, -- breathing room inside the panel
+		},
 	},
 	keys = {
 		-- Show only the keymaps that apply to the current buffer

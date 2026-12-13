@@ -1,7 +1,10 @@
 return {
 	{
 		"mason-org/mason.nvim",
-		opts = {},
+		opts = {
+			-- Rounded border on the :Mason window, consistent with the other popups
+			ui = { border = "rounded" },
+		},
 	},
 	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
