@@ -32,6 +32,7 @@ return {
 
 				-- go
 				"gopls",
+				"goimports",
 
 				-- lua
 				"lua-language-server",
