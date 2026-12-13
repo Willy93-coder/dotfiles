@@ -19,6 +19,8 @@ vim.lsp.config("tailwindcss", require("lsp.tailwindcss"))
 vim.lsp.config("terraformls", require("lsp.terraformls"))
 vim.lsp.config("ansiblels", require("lsp.ansiblels"))
 vim.lsp.config("helm_ls", require("lsp.helm_ls"))
+vim.lsp.config("jsonls", require("lsp.jsonls"))
+vim.lsp.config("taplo", require("lsp.taplo"))
 
 ----------------------------------------------------------------
 -- LspAttach: keymaps and common logic for ALL LSPs
@@ -63,13 +65,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		-- Signature help
 		map({ "n", "i" }, "<C-k>", vim.lsp.buf.signature_help, "[LSP] Signature help")
-
-		-- Formatting, only if supported
-		if client:supports_method("textDocument/formatting") then
-			map("n", "<leader>f", function()
-				vim.lsp.buf.format({ async = true })
-			end, "[LSP] Format buffer")
-		end
 
 		-- Show line diagnostics
 		map("n", "<leader>e", vim.diagnostic.open_float, "[LSP] Show diagnostics popup")
@@ -138,4 +133,6 @@ vim.lsp.enable({
 	"terraformls",
 	"ansiblels",
 	"helm_ls",
+	"jsonls",
+	"taplo",
 })

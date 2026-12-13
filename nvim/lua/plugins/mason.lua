@@ -43,6 +43,12 @@ return {
 				-- yaml
 				"yaml-language-server",
 
+				-- json
+				"json-lsp",
+
+				-- toml
+				"taplo",
+
 				-- javascript / typescript / vue
 				"vtsls",
 				"vue-language-server",
