@@ -28,6 +28,8 @@ return {
 				custom = { "^\\.git$" },
 			},
 			renderer = {
+				-- Hide the root folder row at the top of the tree
+				root_folder_label = false,
 				-- Colour the file name by git status, like the VSCode explorer.
 				highlight_git = "name",
 				icons = {
